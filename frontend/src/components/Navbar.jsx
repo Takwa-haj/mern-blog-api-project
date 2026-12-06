@@ -1,28 +1,20 @@
-// =============================================
-// SEANCE 6 - Navbar : COEXISTENCE useContext (theme)
-// et useSelector (badge panier Redux)
-// =============================================
+// ETAPE 2 : <NavLink> au lieu de <a href> (zero rechargement, onglet actif)
 import React from 'react';
-import { useTheme } from '../context/ThemeContext';
-import { useSelector } from 'react-redux';
+import { NavLink } from 'react-router-dom';
+
+const linkClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
-  const totalCount = useSelector((state) => state.cart.totalCount);
-
   return (
-    <nav className="navbar">
-      <div className="nav-brand">
-        <h2>TechStore <span className="badge-mern">MERN S6</span></h2>
+    <header className="navbar">
+      <div className="container navbar-inner">
+        <h1 className="brand">Polytechnique Sousse — Portal</h1>
+        <nav className="nav">
+          <NavLink to="/" end className={linkClass}>Accueil</NavLink>
+          <NavLink to="/articles" className={linkClass}>Articles (API)</NavLink>
+          <NavLink to="/nouveau" className={linkClass}>+ Publier</NavLink>
+        </nav>
       </div>
-      <div className="nav-actions">
-        <button className="btn-theme-toggle" onClick={toggleTheme}>
-          {theme === 'light' ? '🌙 Mode Sombre' : '☀️ Mode Clair'}
-        </button>
-        <div className="cart-badge">
-          🛒 <span className="badge-count">{totalCount}</span>
-        </div>
-      </div>
-    </nav>
+    </header>
   );
 }

@@ -1,40 +1,26 @@
+// =============================================
+// SEANCE 7 - Table de routage declarative (nested routes)
+// Le parent RootLayout garde Navbar/Footer persistants.
+// =============================================
 import React from 'react';
-import { useTheme } from './context/ThemeContext';
-import Navbar from './components/Navbar';
-import ProductList from './components/ProductList';
-import Cart from './components/Cart';
-import NotificationToast from './components/NotificationToast';
+import { Routes, Route } from 'react-router-dom';
+import RootLayout from './layouts/RootLayout';
+import Accueil from './pages/Accueil';
+import ArticleList from './pages/ArticleList';
+import ArticleDetail from './pages/ArticleDetail';
+import ArticleCreate from './pages/ArticleCreate';
+import NotFound from './pages/NotFound';
 
 export default function App() {
-  const { theme } = useTheme();
-
   return (
-    <div className={`app-wrapper ${theme}`}>
-      <Navbar />
-      <main className="container">
-        <h1 className="page-title">
-          Etat Global : <span className="hl-context">useContext</span> &amp;{' '}
-          <span className="hl-redux">Redux Toolkit</span>
-        </h1>
-        <p className="page-sub">
-          Seance 6 : Coexistence d un etat applicatif leger (Theme / Context)
-          et d un etat metier transactionnel (Panier / Redux Toolkit).
-        </p>
-        <div className="layout">
-          <section className="catalog">
-            <h3>📦 Catalogue Produits</h3>
-            <p className="hint">
-              Chaque clic sur le bouton declenche une action via{' '}
-              <code>dispatch(addItem(produit))</code>.
-            </p>
-            <ProductList />
-          </section>
-          <aside className="sidebar">
-            <Cart />
-          </aside>
-        </div>
-      </main>
-      <NotificationToast />
-    </div>
+    <Routes>
+      <Route path="/" element={<RootLayout />}>
+        <Route index element={<Accueil />} />
+        <Route path="articles" element={<ArticleList />} />
+        <Route path="articles/:id" element={<ArticleDetail />} />
+        <Route path="nouveau" element={<ArticleCreate />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
