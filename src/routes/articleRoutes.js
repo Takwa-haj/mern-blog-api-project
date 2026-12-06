@@ -1,17 +1,22 @@
-// =============================================
-// SEANCE 2 - Routeur : aiguilleur (verb + URL -> fonction)
-// (Le "serveur en salle" de l'analogie du restaurant)
-// =============================================
 const express = require('express');
 const router = express.Router();
-const articleController = require('../controllers/articleController');
+const {
+  getAllArticles, getMyArticles, getArticleById,
+  createArticle, updateArticle, deleteArticle
+} = require('../controllers/articleController');
+const { protect } = require('../middlewares/authMiddleware');
 
-// Le prefixe '/api/articles' est defini dans server.js.
-// Ici, '/' represente la racine de la ressource.
-router.get('/', articleController.getAllArticles);
-router.get('/:id', articleController.getArticleById);
-router.post('/', articleController.createArticle);
-router.put('/:id', articleController.updateArticle);
-router.delete('/:id', articleController.deleteArticle);
+// IMPORTANT : /my-articles doit etre declare AVANT /:id
+// (sinon 'my-articles' serait intercepte comme un :id)
+router.get('/my-articles', protect, getMyArticles); // Exercice 2
+
+// Consultation publique
+router.get('/', getAllArticles);
+router.get('/:id', getArticleById);
+
+// Operations d'ecriture protegees par authentification JWT
+router.post('/', protect, createArticle);
+router.put('/:id', protect, updateArticle);
+router.delete('/:id', protect, deleteArticle);
 
 module.exports = router;
