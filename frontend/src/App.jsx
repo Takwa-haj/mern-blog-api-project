@@ -1,26 +1,40 @@
-// =============================================
-// SEANCE 5 - App : composition Header + Counter + AutoTimer
-// Inclut Challenge 3 : controle clavier fleches (dans Counter)
-// =============================================
-import React, { useState } from 'react';
-import Header from './components/Header';
-import Counter from './components/Counter';
-import AutoTimer from './components/AutoTimer';
+import React from 'react';
+import { useTheme } from './context/ThemeContext';
+import Navbar from './components/Navbar';
+import ProductList from './components/ProductList';
+import Cart from './components/Cart';
+import NotificationToast from './components/NotificationToast';
 
 export default function App() {
-  const [showTimer, setShowTimer] = useState(true);
+  const { theme } = useTheme();
 
   return (
-    <div className="app-container">
-      <Header
-        title="Mon Super Compteur React"
-        subtitle="Seance 5 : Maitrise fondamentale des Hooks useState et useEffect"
-      />
-      <Counter />
-      <button className="btn btn-reset" onClick={() => setShowTimer(!showTimer)}>
-        {showTimer ? 'Masquer le Chronometre' : 'Afficher le Chronometre'}
-      </button>
-      {showTimer && <AutoTimer />}
+    <div className={`app-wrapper ${theme}`}>
+      <Navbar />
+      <main className="container">
+        <h1 className="page-title">
+          Etat Global : <span className="hl-context">useContext</span> &amp;{' '}
+          <span className="hl-redux">Redux Toolkit</span>
+        </h1>
+        <p className="page-sub">
+          Seance 6 : Coexistence d un etat applicatif leger (Theme / Context)
+          et d un etat metier transactionnel (Panier / Redux Toolkit).
+        </p>
+        <div className="layout">
+          <section className="catalog">
+            <h3>📦 Catalogue Produits</h3>
+            <p className="hint">
+              Chaque clic sur le bouton declenche une action via{' '}
+              <code>dispatch(addItem(produit))</code>.
+            </p>
+            <ProductList />
+          </section>
+          <aside className="sidebar">
+            <Cart />
+          </aside>
+        </div>
+      </main>
+      <NotificationToast />
     </div>
   );
 }
