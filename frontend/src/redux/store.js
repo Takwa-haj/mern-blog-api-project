@@ -1,13 +1,6 @@
-// =============================================
-// SEANCE 6 - Store central (configureStore)
-// =============================================
 import { configureStore } from '@reduxjs/toolkit';
-import cartReducer from './cartSlice';
-import uiReducer from './uiSlice'; // Defi 3
+import authReducer from './authSlice';
 
 export const store = configureStore({
-  reducer: {
-    cart: cartReducer,
-    ui: uiReducer
-  }
+  reducer: { auth: authReducer }
 });
